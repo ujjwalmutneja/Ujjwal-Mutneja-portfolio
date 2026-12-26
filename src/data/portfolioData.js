@@ -1,8 +1,8 @@
 export const CATEGORY_DETAILS = {
   all: {
-    label: 'Full Stack Ecosystem · 25 Technologies',
-    readout: '25 NODES',
-    desc: 'End-to-end engineering across Java, PHP, Laravel, Node.js, Express.js, Microservices, React.js, Angular, MySQL, MongoDB, Redis, Docker, AWS, WebSockets, Socket.IO, OOPs, DSA, SDLC, Agile, and AI-assisted development.',
+    label: 'Full Stack Ecosystem · 24 Technologies',
+    readout: '24 NODES',
+    desc: 'End-to-end engineering across Java, PHP, Laravel, Node.js, Express.js, Microservices, React.js, JavaScript, MySQL, MongoDB, Redis, Docker, AWS, WebSockets, Socket.IO, OOPs, DSA, SDLC, Agile, and AI-assisted development.',
   },
   backend: {
     label: 'Backend Engineering',
@@ -11,8 +11,8 @@ export const CATEGORY_DETAILS = {
   },
   frontend: {
     label: 'Frontend Interfaces',
-    readout: '3 MODULES',
-    desc: 'Responsive, component-driven web applications and interactive 3D interfaces built with React.js, Angular, and modern JavaScript.',
+    readout: '2 MODULES',
+    desc: 'Responsive, component-driven web applications and interactive 3D interfaces built with React.js and modern JavaScript.',
   },
   database: {
     label: 'Databases & Caching',

@@ -335,9 +335,9 @@ export default function TechUniverse() {
               >
                 <div className="flex items-center justify-between border-b border-tertiary/25 pb-2">
                   <span className="font-label text-label-sm text-tertiary">FRONTEND INTERFACES</span>
-                  <span className="font-label text-label-sm text-outline">3 MODULES</span>
+                  <span className="font-label text-label-sm text-outline">2 MODULES</span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm flex-1 items-center">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm flex-1 items-center">
                   <TechNodeButton
                     name="React.js"
                     cat="frontend"
@@ -353,22 +353,6 @@ export default function TechUniverse() {
                       <ellipse cx="12" cy="12" rx="10" ry="4" />
                       <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
                       <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
-                    </svg>
-                  </TechNodeButton>
-
-                  <TechNodeButton
-                    name="Angular"
-                    cat="frontend"
-                    desc="Structured enterprise TypeScript modules, reactive forms, and scalable dashboards."
-                    activeNode={activeNode}
-                    onActivate={handleActivateNode}
-                    className="border-tertiary/35 hover:border-tertiary p-3.5 flex sm:flex-col items-center gap-2.5 text-left sm:text-center"
-                    iconWrap="w-9 h-9 rounded-sm bg-tertiary/10 border border-tertiary/40 text-tertiary"
-                    labelClass="text-label-md"
-                  >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-                      <path d="M12 2.5L3.5 6l1.5 11L12 21.5 19 17l1.5-11L12 2.5z" />
-                      <path d="M8.5 16L12 7.5 15.5 16M9.8 13.5h4.4" />
                     </svg>
                   </TechNodeButton>
 

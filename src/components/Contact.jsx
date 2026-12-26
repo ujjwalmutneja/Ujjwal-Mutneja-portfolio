@@ -4,6 +4,7 @@ import { useThreeCanvas } from '../hooks/useThreeCanvas';
 
 export default function Contact() {
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
+  const [errorMsg, setErrorMsg] = useState('');
   const canvasRef = useRef(null);
 
   const setupContactScene = useCallback((canvas) => {
@@ -54,33 +55,27 @@ export default function Contact() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const name = String(formData.get('name') || '').trim();
-    const email = String(formData.get('email') || '').trim();
     const scope = String(formData.get('scope') || '').trim();
-    const message = String(formData.get('message') || '').trim();
+
+    formData.append('access_key', '820349de-9499-4126-a022-f4bb41b8e361');
+    formData.append('subject', `Portfolio Inquiry: ${scope} from ${name}`);
 
     setStatus('sending');
+    setErrorMsg('');
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: '820349de-9499-4126-a022-f4bb41b8e361',
-          name,
-          email,
-          subject: `Portfolio Inquiry: ${scope} from ${name}`,
-          project_type: scope,
-          message,
-        }),
+        body: formData,
       });
 
       const data = await res.json();
-      if (!res.ok || !data.success) throw new Error('Submission failed');
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Submission failed');
+      }
       setStatus('success');
       form.reset();
-    } catch {
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Submission failed');
       setStatus('error');
     }
   };
@@ -268,7 +263,8 @@ export default function Contact() {
               )}
               {status === 'error' && (
                 <p id="form-status" role="alert" className="font-label text-label-md text-error">
-                  Could not send right now. Please email{' '}
+                  {errorMsg ? `${errorMsg} — ` : 'Could not send right now. '}
+                  Please email{' '}
                   <a href="mailto:ujjwaltechie187@gmail.com" className="underline text-primary">
                     ujjwaltechie187@gmail.com
                   </a>
