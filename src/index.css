@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 3D Spatial Utilities */
+.scene-3d {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out, box-shadow 250ms ease-out, border-color 200ms ease-out;
+}
+.tilt-layer-mid {
+  transform: translateZ(20px);
+}
+.tilt-layer-top {
+  transform: translateZ(42px);
+}
+
+/* 3D Holographic Identity Prism (Used in About section) */
+.holo-card {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 25px 60px -15px rgba(0, 0, 0, 0.85),
+    0 0 35px -8px rgba(56, 189, 248, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Hero 3D Workstation Atmospheric Edge Mask & Immersive Blend */
+.hero-workstation-mask {
+  -webkit-mask-image: radial-gradient(ellipse 88% 85% at 56% 50%, #000 52%, transparent 98%);
+  mask-image: radial-gradient(ellipse 88% 85% at 56% 50%, #000 52%, transparent 98%);
+}
+.hero-immersive-blend {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, rgba(0, 0, 0, 0.92) 38%, #000 72%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, rgba(0, 0, 0, 0.92) 38%, #000 72%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+.hero-immersive-glow {
+  background:
+    radial-gradient(circle at 68% 46%, rgba(60, 224, 251, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 35%, rgba(208, 188, 255, 0.16), transparent 42%);
+}
+
+/* Floating Holographic HUD Panels (Hero & Tech Ecosystem) */
+.holo-hud-panel {
+  transform-style: preserve-3d;
+  background: linear-gradient(145deg, rgba(26, 27, 33, 0.72), rgba(12, 14, 19, 0.82));
+  box-shadow:
+    0 22px 48px -14px rgba(0, 0, 0, 0.88),
+    0 0 28px -8px rgba(60, 224, 251, 0.26),
+    inset 0 1px 0 rgba(142, 213, 255, 0.22);
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), border-color 220ms ease-out, box-shadow 240ms ease-out;
+}
+.holo-hud-panel:hover {
+  box-shadow:
+    0 28px 56px -12px rgba(0, 0, 0, 0.92),
+    0 0 36px -4px rgba(60, 224, 251, 0.42),
+    inset 0 1px 0 rgba(142, 213, 255, 0.36);
+}
+
+/* Architectural Tech Ecosystem Planes */
+.holo-plane {
+  transform-style: preserve-3d;
+  background: linear-gradient(160deg, rgba(30, 31, 37, 0.68), rgba(12, 14, 19, 0.86));
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.85),
+    0 0 26px -10px rgba(56, 189, 248, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 260ms cubic-bezier(0.2, 0, 0, 1), opacity 240ms ease-out, border-color 220ms ease-out, box-shadow 260ms ease-out;
+}
+.holo-plane.is-highlighted {
+  transform: translateZ(24px) translateY(-4px);
+  box-shadow:
+    0 28px 60px -12px rgba(0, 0, 0, 0.92),
+    0 0 38px -6px rgba(60, 224, 251, 0.38),
+    inset 0 1px 0 rgba(142, 213, 255, 0.3);
+}
+.holo-plane.is-dimmed {
+  opacity: 0.3;
+  transform: translateZ(-16px) scale(0.97);
+}
+
+/* Individual 3D Tech Node Facets */
+.holo-tech-node {
+  transform-style: preserve-3d;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease-out, background-color 180ms ease-out, box-shadow 200ms ease-out;
+}
+.holo-tech-node:hover {
+  transform: translateZ(18px) translateY(-2px);
+  box-shadow:
+    0 14px 28px -8px rgba(0, 0, 0, 0.85),
+    0 0 22px -4px rgba(60, 224, 251, 0.42);
+}
+.holo-tech-node.is-active-node {
+  box-shadow:
+    0 12px 24px -8px rgba(0, 0, 0, 0.85),
+    0 0 22px -4px rgba(56, 189, 248, 0.45);
+}
+
+/* Central 3D Isometric Prism Core */
+.holo-core-prism {
+  transform-style: preserve-3d;
+  background: radial-gradient(circle at 35% 30%, rgba(60, 224, 251, 0.16), rgba(12, 14, 19, 0.92) 72%);
+  box-shadow:
+    0 0 55px -10px rgba(56, 189, 248, 0.38),
+    0 0 90px -20px rgba(208, 188, 255, 0.25),
+    inset 0 0 28px rgba(60, 224, 251, 0.18);
+}
+
+/* Perspective Architectural Grid Backdrop */
+.holo-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* 3D Perspective Project Showcase Mockups */
+.mockup-3d-stage {
+  perspective: 1200px;
+}
+.mockup-3d-laptop {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 24px 48px -15px rgba(0, 0, 0, 0.9),
+    0 0 28px -10px rgba(56, 189, 248, 0.22);
+  transition: transform 350ms cubic-bezier(0.2, 0, 0, 1), box-shadow 350ms ease-out;
+}
+.mockup-3d-browser {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 20px 42px -12px rgba(0, 0, 0, 0.85),
+    0 0 24px -10px rgba(208, 188, 255, 0.2);
+  transition: transform 350ms cubic-bezier(0.2, 0, 0, 1), box-shadow 350ms ease-out;
+}
+@media (min-width: 768px) {
+  .mockup-3d-laptop {
+    transform: rotateY(-7deg) rotateX(4deg);
+    box-shadow:
+      24px 32px 60px -15px rgba(0, 0, 0, 0.9),
+      0 0 36px -10px rgba(56, 189, 248, 0.25);
+  }
+  .mockup-3d-stage:hover .mockup-3d-laptop {
+    transform: rotateY(0deg) rotateX(0deg) translateY(-6px);
+    box-shadow:
+      0 36px 70px -12px rgba(0, 0, 0, 0.95),
+      0 0 48px -6px rgba(60, 224, 251, 0.4);
+  }
+  .mockup-3d-browser {
+    transform: rotateY(4deg) rotateX(3deg);
+    box-shadow:
+      -16px 24px 48px -12px rgba(0, 0, 0, 0.85),
+      0 0 28px -10px rgba(208, 188, 255, 0.22);
+  }
+  .mockup-3d-stage:hover .mockup-3d-browser {
+    transform: rotateY(0deg) rotateX(0deg) translateY(-6px);
+    box-shadow:
+      0 30px 60px -12px rgba(0, 0, 0, 0.92),
+      0 0 40px -6px rgba(56, 189, 248, 0.38);
+  }
+}
+
+/* UrbanInk Studios: Editorial Agency Showcase */
+.exp-agency-glow {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(208, 188, 255, 0.14), transparent 46%),
+    radial-gradient(circle at 85% 78%, rgba(60, 224, 251, 0.12), transparent 44%);
+}
+.exp-emblem-prism {
+  transform-style: preserve-3d;
+  background: linear-gradient(145deg, rgba(30, 31, 37, 0.78), rgba(12, 14, 19, 0.92));
+  box-shadow:
+    0 24px 54px -16px rgba(0, 0, 0, 0.88),
+    0 0 36px -8px rgba(208, 188, 255, 0.28),
+    inset 0 1px 0 rgba(208, 188, 255, 0.28);
+}
+.exp-service-row {
+  position: relative;
+  transition: background-color 260ms ease-out, border-color 260ms ease-out, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.exp-service-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(208, 188, 255, 0.65), rgba(60, 224, 251, 0.55), transparent);
+  opacity: 0;
+  transition: opacity 260ms ease-out;
+  pointer-events: none;
+}
+.exp-service-row:hover,
+.exp-service-row.is-active-service {
+  background: linear-gradient(90deg, rgba(208, 188, 255, 0.09), rgba(60, 224, 251, 0.04) 65%, transparent);
+}
+.exp-service-row:hover::after,
+.exp-service-row.is-active-service::after {
+  opacity: 1;
+}
+.exp-service-num,
+.exp-service-icon,
+.exp-service-desc {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease-out, opacity 240ms ease-out;
+}
+.exp-service-row:hover .exp-service-num,
+.exp-service-row.is-active-service .exp-service-num {
+  transform: scale(1.1);
+}
+.exp-service-row:hover .exp-service-icon,
+.exp-service-row.is-active-service .exp-service-icon {
+  transform: translateY(-2px) scale(1.12);
+}
+.exp-service-row:hover .exp-service-desc,
+.exp-service-row.is-active-service .exp-service-desc {
+  color: #E2E2E9;
+}
+.exp-client-row {
+  transition: background-color 220ms ease-out, padding-left 220ms ease-out;
+}
+.exp-client-row:hover {
+  background: rgba(208, 188, 255, 0.06);
+  padding-left: 0.5rem;
+}
+
+/* Experience & Milestones: Progressive 3D Vertical Timeline */
+.exp-timeline-track {
+  background: linear-gradient(180deg, rgba(62, 72, 79, 0.35) 0%, rgba(62, 72, 79, 0.55) 85%, transparent 100%);
+}
+.exp-timeline-beam {
+  background: linear-gradient(180deg, rgba(60, 224, 251, 0.25) 0%, rgba(56, 189, 248, 0.9) 25%, rgba(60, 224, 251, 0.9) 65%, rgba(208, 188, 255, 0.75) 95%, transparent 100%);
+  box-shadow: 0 0 18px rgba(60, 224, 251, 0.45);
+  transform-origin: top center;
+  transition: height 180ms ease-out;
+}
+.exp-timeline-panel {
+  transform-style: preserve-3d;
+  background: linear-gradient(155deg, rgba(26, 27, 33, 0.76), rgba(12, 14, 19, 0.9));
+  box-shadow:
+    0 20px 46px -14px rgba(0, 0, 0, 0.86),
+    0 0 24px -12px rgba(60, 224, 251, 0.16),
+    inset 0 1px 0 rgba(142, 213, 255, 0.16);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease-out, background 300ms ease-out, box-shadow 340ms ease-out;
+}
+.exp-timeline-item:hover .exp-timeline-panel,
+.exp-timeline-item.is-active-milestone .exp-timeline-panel {
+  transform: translateY(-4px) translateZ(16px);
+  border-color: rgba(60, 224, 251, 0.72);
+  background: linear-gradient(155deg, rgba(60, 224, 251, 0.08), rgba(26, 27, 33, 0.82) 45%, rgba(12, 14, 19, 0.94));
+  box-shadow:
+    0 26px 52px -12px rgba(0, 0, 0, 0.9),
+    0 0 26px -6px rgba(60, 224, 251, 0.32),
+    inset 0 1px 0 rgba(60, 224, 251, 0.28);
+}
+.exp-timeline-node {
+  box-shadow:
+    0 0 14px rgba(60, 224, 251, 0.25),
+    inset 0 0 6px rgba(60, 224, 251, 0.14);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 340ms ease-out, border-color 300ms ease-out;
+}
+.exp-timeline-item.is-inview .exp-timeline-node {
+  transform: rotate(45deg) scale(1.04);
+  box-shadow:
+    0 0 18px rgba(60, 224, 251, 0.38),
+    inset 0 0 8px rgba(60, 224, 251, 0.2);
+}
+.exp-timeline-item:hover .exp-timeline-node,
+.exp-timeline-item.is-active-milestone .exp-timeline-node {
+  transform: rotate(45deg) scale(1.16);
+  border-color: rgba(60, 224, 251, 0.95);
+  box-shadow:
+    0 0 26px rgba(60, 224, 251, 0.65),
+    inset 0 0 12px rgba(60, 224, 251, 0.34);
+}
+@keyframes timelineSlideLeft {
+  0% { opacity: 0.35; transform: translateX(-22px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes timelineSlideRight {
+  0% { opacity: 0.35; transform: translateX(22px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.exp-timeline-item.is-inview .exp-slide-left {
+  animation: timelineSlideLeft 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.exp-timeline-item.is-inview .exp-slide-right {
+  animation: timelineSlideRight 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes float3D {
+  0%, 100% { transform: translateY(0px) translateZ(14px); }
+  50% { transform: translateY(-8px) translateZ(24px); }
+}
+.animate-float-3d {
+  animation: float3D 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-3d,
+  .tilt-card,
+  .holo-hud-panel,
+  .holo-plane,
+  .holo-tech-node,
+  .mockup-3d-laptop,
+  .mockup-3d-browser,
+  .exp-timeline-panel,
+  .exp-service-row,
+  .exp-service-num,
+  .exp-service-icon,
+  .exp-service-desc,
+  .exp-client-row,
+  .exp-timeline-node,
+  .exp-timeline-item.is-inview .exp-timeline-node,
+  .exp-timeline-item.is-inview .exp-slide-left,
+  .exp-timeline-item.is-inview .exp-slide-right {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
